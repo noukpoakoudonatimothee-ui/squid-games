@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1, 2, 3 Soleil – 100 niveaux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="lvlName">Niveau 1</h1>
+      <p id="lvlDesc"></p>
+    </div>
+  </header>
+
+  <div class="tools">
+    <button id="bPause">Pause (P)</button>
+    <button id="bRestart">Recommencer (R)</button>
+    <button id="bLevels">Niveaux (L)</button>
+    <button id="bChar">Personnage (C)</button>
+    <button id="bSound">Son : oui (M)</button>
+    <button id="bHelp">Aide (H)</button>
+  </div>
+
+  <canvas id="cv" width="800" height="400"></canvas>
+  <p id="hint" aria-live="polite"></p>
+
+  <div class="bars">
+    <div class="bar"><span id="prog"></span></div>
+    <div class="bar stam" id="stamWrap"><span id="stam"></span></div>
+    <div id="timer"></div>
+  </div>
+
+  <button id="runBtn">COURIR (maintiens ESPACE)</button>
+
+  <div id="overlay" class="overlay">
+    <div class="box">
+      <h2 id="ovTitle"></h2>
+      <p id="ovText"></p>
+      <button id="ovBtn">Jouer</button>
+    </div>
+  </div>
+
+  <div id="levels" class="overlay hidden">
+    <div class="box wide">
+      <h2>Choisis un niveau</h2>
+      <div id="grid"></div>
+      <button class="close">Fermer (Échap)</button>
+    </div>
+  </div>
+
+  <div id="charBox" class="overlay hidden">
+    <div class="box">
+      <h2>Ton personnage</h2>
+      <canvas id="pv" width="120" height="140"></canvas>
+      <p class="lab">Survêtement</p><div id="suits" class="sw"></div>
+      <p class="lab">Peau</p><div id="skins" class="sw"></div>
+      <p class="lab"><label for="style">Coiffure</label></p>
+      <select id="style">
+        <option value="court">Cheveux courts</option>
+        <option value="long">Cheveux longs</option>
+        <option value="casquette">Casquette</option>
+        <option value="chauve">Chauve</option>
+      </select>
+      <p class="lab"><label for="num">Numéro (1 à 456)</label></p>
+      <input id="num" type="number" min="1" max="456" value="456">
+      <p><button class="close">Valider</button></p>
+    </div>
+  </div>
+
+  <div id="help" class="overlay hidden">
+    <div class="box wide left">
+      <h2>Aide</h2>
+      <h3>But du jeu</h3>
+      <p>Traverse le terrain jusqu’à la ligne rose. La poupée dit <b>GO</b> quand tu peux courir et <b>STOP</b> quand elle se retourne. Si tu bouges pendant qu’elle regarde, tu es éliminé.</p>
+      <h3>Les touches</h3>
+      <table>
+        <tr><td><kbd>Espace</kbd> <kbd>→</kbd> <kbd>D</kbd></td><td>Courir (maintiens). Relâche pour t’arrêter.</td></tr>
+        <tr><td><kbd>Entrée</kbd></td><td>Démarrer / continuer / valider le bouton affiché</td></tr>
+        <tr><td><kbd>P</kbd> ou <kbd>Échap</kbd></td><td>Pause et reprise</td></tr>
+        <tr><td><kbd>R</kbd></td><td>Recommencer le niveau</td></tr>
+        <tr><td><kbd>N</kbd> / <kbd>B</kbd></td><td>Niveau suivant / précédent (s’il est débloqué)</td></tr>
+        <tr><td><kbd>L</kbd></td><td>Liste des niveaux</td></tr>
+        <tr><td><kbd>T</kbd></td><td>Entraînement (personne n’est éliminé)</td></tr>
+        <tr><td><kbd>C</kbd></td><td>Changer ton personnage</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Activer / couper la voix et les sons</td></tr>
+        <tr><td><kbd>H</kbd></td><td>Cette aide</td></tr>
+      </table>
+      <h3>Pour apprendre</h3>
+      <ol>
+        <li>Lance l’entraînement avec <kbd>T</kbd> : si tu bouges au mauvais moment, tu reculais seulement un peu.</li>
+        <li>Écoute la voix : « Go ! » = cours, « Stop ! » = lâche la touche tout de suite.</li>
+        <li>Le rond en haut à gauche du terrain est vert, jaune (feinte) ou rouge.</li>
+        <li>La poupée a un court délai avant de te repérer : plus le niveau monte, plus il est court.</li>
+        <li>Lis la règle du niveau sous le titre : chaque niveau a sa propre épreuve.</li>
+      </ol>
+      <h3>Les épreuves</h3>
+      <ul id="twList"></ul>
+      <p><button id="bTrain">Lancer l’entraînement (T)</button> <button class="close">Fermer (Échap)</button></p>
+    </div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
